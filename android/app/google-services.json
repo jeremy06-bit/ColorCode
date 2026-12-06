@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "900071956011",
+    "project_id": "colorcode-87805",
+    "storage_bucket": "colorcode-87805.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900071956011:android:3a9f39db4fcbf1f570946e",
+        "android_client_info": {
+          "package_name": "com.example.colorcode_v2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYUpsZKZmOxPwPzMVFrW1Gh_OdWzRlUgA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900071956011:android:bb7efe6349d4469470946e",
+        "android_client_info": {
+          "package_name": "com.jeremy.colorcode"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYUpsZKZmOxPwPzMVFrW1Gh_OdWzRlUgA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
