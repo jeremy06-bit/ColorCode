@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="ColorCode Monochrome White Logo">
+  <defs>
+    <mask id="dropletCutoutWhite">
+      <rect width="512" height="512" fill="#FFFFFF"/>
+      <path fill="#000000" d="M 222 224 C 216 220 208 223 204 230 C 186 258 176 286 178 312 C 181 342 200 364 228 372 C 236 374 243 369 243 361 C 243 355 239 350 233 347 C 214 339 202 322 201 300 C 200 278 209 254 224 236 C 228 231 227 226 222 224 Z"/>
+    </mask>
+  </defs>
+  <g transform="translate(360, 26) scale(0.9375)">
+    <g fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 76 180 L 76 132 A 56 56 0 0 1 132 76 L 180 76"/>
+      <path d="M 332 76 L 380 76 A 56 56 0 0 1 436 132 L 436 180"/>
+      <path d="M 436 332 L 436 380 A 56 56 0 0 1 380 436 L 332 436"/>
+      <path d="M 180 436 L 132 436 A 56 56 0 0 1 76 380 L 76 332"/>
+    </g>
+    <path fill="#FFFFFF" mask="url(#dropletCutoutWhite)" d="M 256 112 C 261 112 266 116 270 122 C 306 176 354 244 354 302 C 354 356 310 398 256 398 C 202 398 158 356 158 302 C 158 244 206 176 242 122 C 246 116 251 112 256 112 Z"/>
+  </g>
+  <text x="600" y="692" text-anchor="middle" fill="#FFFFFF" font-family="'Century Gothic', 'Plus Jakarta Sans', 'Poppins', 'Montserrat', 'Segoe UI', sans-serif" font-size="188" font-weight="700" letter-spacing="-4">ColorCode</text>
+</svg>

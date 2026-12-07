@@ -1,11 +1,11 @@
 {
-    "name": "colorcode_v2",
-    "short_name": "colorcode_v2",
+    "name": "ColorCode",
+    "short_name": "ColorCode",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#052E34",
+    "theme_color": "#052E34",
+    "description": "Automotive paint factory color code lookup, formula management, and precision mixing.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

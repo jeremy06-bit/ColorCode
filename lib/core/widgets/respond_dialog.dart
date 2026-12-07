@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import '../theme/app_spacing.dart';
+import 'dialogs/industrial_dialog.dart';
+import 'industrial_inputs.dart';
+import 'safety_banners.dart';
 
 class RespondDialog extends StatefulWidget {
   const RespondDialog({
@@ -32,6 +36,13 @@ class _RespondDialogState extends State<RespondDialog> {
   bool _busy = false;
   String? _error;
 
+  @override
+  void dispose() {
+    _response.dispose();
+    _formulaId.dispose();
+    super.dispose();
+  }
+
   Future<void> _save() async {
     setState(() {
       _busy = true;
@@ -51,36 +62,59 @@ class _RespondDialogState extends State<RespondDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(widget.title),
-      content: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          DropdownButton<String>(
-            isExpanded: true,
+    return IndustrialDialog(
+      title: widget.title,
+      icon: Icons.reply_outlined,
+      body: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          IndustrialDropdown<String>(
+            label: 'Status',
             value: _status,
-            items: [for (final s in widget.statuses) DropdownMenuItem(value: s, child: Text(s))],
-            onChanged: (v) => setState(() => _status = v!),
+            prefixIcon: Icons.flag_outlined,
+            items: [
+              for (final s in widget.statuses)
+                DropdownMenuItem(value: s, child: Text(s)),
+            ],
+            onChanged: _busy ? null : (v) => setState(() => _status = v!),
           ),
-          TextField(
+          const SizedBox(height: AppSpacing.md),
+          IndustrialTextField(
             controller: _response,
+            label: 'Response to user',
+            hint: 'Add helpful context or next steps...',
             maxLines: 3,
-            decoration: const InputDecoration(labelText: 'Response to user'),
+            enabled: !_busy,
           ),
-          if (widget.askFormulaId && _status == 'Completed')
-            TextField(
+          if (widget.askFormulaId && _status == 'Completed') ...[
+            const SizedBox(height: AppSpacing.md),
+            IndustrialTextField(
               controller: _formulaId,
-              decoration: const InputDecoration(labelText: 'Published formula ID (required)'),
+              label: 'Published formula ID (required)',
+              hint: 'Paste Firestore published formula ID',
+              prefixIcon: Icons.tag,
+              isMonospace: true,
+              enabled: !_busy,
             ),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(_error!, style: const TextStyle(color: Colors.red)),
-            ),
-        ]),
+          ],
+          if (_error != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            InlineFeedbackBanner(message: _error!, tone: FeedbackTone.error),
+          ],
+        ],
       ),
       actions: [
-        TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(onPressed: _busy ? null : _save, child: const Text('Save and respond')),
+        IndustrialTextButton(
+          label: 'Cancel',
+          onPressed: _busy ? null : () => Navigator.pop(context),
+        ),
+        OchrePrimaryButton(
+          label: 'Save and respond',
+          busy: _busy,
+          fullWidth: false,
+          onPressed: _busy ? null : _save,
+        ),
       ],
     );
   }

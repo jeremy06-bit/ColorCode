@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'core/router/app_router.dart';
+import 'core/theme/app_theme.dart';
 import 'features/account_access/controllers/account_access_controller.dart';
 import 'features/account_access/services/account_access_service.dart';
 import 'features/administration/controllers/administration_controller.dart';
@@ -48,7 +49,10 @@ class _ColorCodeAppState extends State<ColorCodeApp> {
       ],
       child: MaterialApp.router(
         title: 'ColorCode',
-        theme: ThemeData(colorSchemeSeed: Colors.deepOrange, useMaterial3: true),
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.light,
         routerConfig: _router,
       ),
     );

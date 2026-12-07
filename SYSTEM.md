@@ -499,3 +499,4 @@ flutter run -d chrome
 # Run on Android device/emulator (uses Google ML Kit OCR)
 flutter run -d android
 ```
+
